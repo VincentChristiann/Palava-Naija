@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Palava Naija Admin</title>
+<style>
+:root{
+  color-scheme:light;
+  --surface-0:#f4f3ef; --surface-1:#fcfcfb; --rule:#e2e0d9; --grid:#ecebe6;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#7a7873;
+  --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
+  --seq-100:#cde2fb; --seq-250:#86b6ef; --seq-400:#3987e5; --seq-550:#1c5cab; --seq-700:#0d366b;
+  --good:#1baf7a; --accent:#ec3013; --brand:#0e6b3a; --danfo:#f2c230;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){
+  color-scheme:dark; --surface-0:#121211; --surface-1:#1a1a19; --rule:#2e2d2a; --grid:#262523;
+  --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8d86;
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+  --seq-100:#173a63; --seq-250:#1c5cab; --seq-400:#3987e5; --seq-550:#6da7ec; --seq-700:#b7d3f6;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark; --surface-0:#121211; --surface-1:#1a1a19; --rule:#2e2d2a; --grid:#262523;
+  --text-primary:#f0efec; --text-secondary:#c3c2b7; --text-muted:#8f8d86;
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+  --seq-100:#173a63; --seq-250:#1c5cab; --seq-400:#3987e5; --seq-550:#6da7ec; --seq-700:#b7d3f6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font:400 14px/1.4 var(--font);-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;flex:1 1 auto}
+header h1 span{display:inline-block;background:var(--danfo);color:#111;font-size:11px;font-weight:800;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase;letter-spacing:.06em}
+header .who{font-size:12px;opacity:.85}
+header button{font:600 12px var(--font);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.6);padding:6px 10px;border-radius:6px;cursor:pointer}
+main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+.filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.filters .seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface-1)}
+.filters .seg button{font:600 13px var(--font);color:var(--text-secondary);background:transparent;border:0;padding:8px 12px;cursor:pointer;min-height:36px}
+.filters .seg button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-1)}
+.filters .upd{margin-left:auto;color:var(--text-muted);font-size:12px}
+.filters .refresh{font:600 13px var(--font);background:var(--surface-1);color:var(--text-primary);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.banner{background:var(--danfo);color:#111;padding:8px 12px;border-radius:8px;font-weight:700;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--surface-1);border:1px solid var(--rule);border-radius:10px;padding:12px}
+.kpi .l{font-size:12px;color:var(--text-secondary);font-weight:600}
+.kpi .v{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--text-muted);margin-top:2px}
+.kpi.live .v::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--good);margin-right:8px;vertical-align:4px;box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent)}
+h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--surface-1);border:1px solid var(--rule);border-radius:10px;padding:12px 12px 10px;min-width:0;position:relative}
+.card h3{margin:0 0 2px;font-size:15px;font-weight:700}
+.card .sub{margin:0 0 8px;font-size:12px;color:var(--text-muted)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.axis text{fill:var(--text-muted);font-size:11px}
+.axis line,.gridline{stroke:var(--grid);stroke-width:1}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:8px;align-items:center;font-size:13px}
+.bar .n{color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t{height:12px;background:transparent;position:relative}
+.bar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.bar .v{font-variant-numeric:tabular-nums;color:var(--text-secondary);font-size:12px;min-width:3.5em;text-align:right}
+.bar:hover .t i{filter:brightness(1.1)}
+.empty{color:var(--text-muted);font-size:13px;padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-weight:600;color:var(--text-secondary);border-bottom:1px solid var(--rule);padding:6px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--grid);padding:6px 6px;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:10px;background:var(--grid);color:var(--text-secondary);margin:0 2px 2px 0}
+.pill.run{background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--text-primary)}
+.map svg{max-height:360px}
+.map .ng{fill:var(--grid);stroke:var(--rule);stroke-width:.4}
+.map circle{fill:var(--series-1);fill-opacity:.55;stroke:var(--surface-1);stroke-width:.4;cursor:pointer}
+.map circle:hover{fill-opacity:.85}
+.map text{font-size:2.6px;fill:var(--text-secondary);pointer-events:none}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12px;padding:6px 8px;border-radius:6px;max-width:260px;display:none;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#tip b{font-weight:700}
+.gate{max-width:420px;margin:12vh auto;background:var(--surface-1);border:1px solid var(--rule);border-radius:12px;padding:24px;text-align:center}
+.gate h2{margin:0 0 8px}
+.gate p{color:var(--text-secondary)}
+.gate button{font:700 15px var(--font);background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;min-height:44px}
+.err{color:var(--accent);font-weight:600}
+.note{font-size:12px;color:var(--text-muted);margin-top:24px}
+@media (max-width:520px){ .kpi .v{font-size:24px} .bar{grid-template-columns:minmax(0,8.5em) 1fr auto} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Palava Naija <span>Admin</span></h1>
+  <span class="who" id="who"></span>
+  <button id="themeBtn" type="button" aria-label="Switch light or dark">Theme</button>
+  <button id="outBtn" type="button" hidden>Sign out</button>
+</header>
+<div id="gate" class="gate" hidden>
+  <h2>Admin sign-in</h2>
+  <p>Sign in with a Google account on the admin list to see the game's play stats.</p>
+  <button id="inBtn" type="button">Sign in with Google</button>
+  <p class="err" id="gateErr"></p>
+</div>
+<main id="app" hidden>
+  <div class="banner" id="demoBanner" hidden>Demo data: these numbers are made up, to show the layout. Your real stats appear once you sign in on your site.</div>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Date range">
+      <button data-d="1" aria-pressed="false">Today</button><button data-d="7" aria-pressed="true">7 days</button><button data-d="30" aria-pressed="false">30 days</button><button data-d="90" aria-pressed="false">90 days</button>
+    </div>
+    <button class="refresh" id="refresh" type="button">Refresh</button>
+    <span class="upd" id="upd"></span>
+  </div>
+  <section class="kpis" id="kpis"></section>
+
+  <h2 class="sec">Players over time</h2>
+  <div class="grid">
+    <div class="card"><h3>Players per day</h3><p class="sub">Different devices that opened the game</p><div class="chart" id="cPlayers"></div></div>
+    <div class="card"><h3>Hours played per day</h3><p class="sub">Time with the game on screen</p><div class="chart" id="cHours"></div></div>
+  </div>
+
+  <h2 class="sec">Where they play from</h2>
+  <div class="grid">
+    <div class="card map"><h3>Nigeria</h3><p class="sub">Visits by state (from the connection)</p><div class="chart" id="cMap"></div></div>
+    <div class="card"><h3>Nigerian states</h3><p class="sub">Visits</p><div class="bars" id="bRegions"></div></div>
+    <div class="card"><h3>Countries</h3><p class="sub">Visits</p><div class="bars" id="bCountries"></div></div>
+    <div class="card"><h3>Cities</h3><p class="sub">Visits</p><div class="bars" id="bCities"></div></div>
+  </div>
+
+  <h2 class="sec">What they play</h2>
+  <div class="grid">
+    <div class="card"><h3>Modes</h3><p class="sub">Runs finished</p><div class="bars" id="bModes"></div></div>
+    <div class="card"><h3>Time per mode</h3><p class="sub">Hours in runs</p><div class="bars" id="bModeTime"></div></div>
+    <div class="card"><h3>Game states played</h3><p class="sub">Runs finished, top 12</p><div class="bars" id="bPlayed"></div></div>
+    <div class="card"><h3>Runners picked</h3><p class="sub">Runs finished, top 12</p><div class="bars" id="bRunners"></div></div>
+    <div class="card"><h3>How runs ended</h3><p class="sub">Runs</p><div class="bars" id="bWhy"></div></div>
+    <div class="card"><h3>Runs by hour</h3><p class="sub">Lagos time</p><div class="chart" id="cHour"></div></div>
+  </div>
+
+  <h2 class="sec">Devices and sources</h2>
+  <div class="grid">
+    <div class="card"><h3>Device</h3><p class="sub">Visits</p><div class="bars" id="bPf"></div></div>
+    <div class="card"><h3>Browser</h3><p class="sub">Visits</p><div class="bars" id="bBr"></div></div>
+    <div class="card"><h3>Where they came from</h3><p class="sub">Visits by link source</p><div class="bars" id="bRef"></div></div>
+  </div>
+
+  <h2 class="sec">Playing now</h2>
+  <div class="card"><div class="tablewrap"><table id="tLive"></table></div></div>
+
+  <h2 class="sec">Recent visits</h2>
+  <div class="card"><div class="tablewrap"><table id="tRecent"></table></div></div>
+  <p class="note">Location is worked out from the network connection (country, state, city). IP addresses are not stored. Each device has a random id, no names. Players can switch stats off in the game's Settings.</p>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>window.PXN_FIREBASE = {"apiKey": "AIzaSyD_x2xYWvtzReNbRQqTJeZXZtBLlKyGAX8", "authDomain": "palava-naija.firebaseapp.com", "projectId": "palava-naija", "storageBucket": "palava-naija.firebasestorage.app", "messagingSenderId": "128633701", "appId": "1:128633701:web:e0bdafba28e318dc21af8c", "measurementId": "G-ZQQNCQL0BJ", "databaseId": "default"}; window.PXN_RUNNERS = {"NW": ["Amaka", "lagos"], "AG": ["Lanre", "lagos"], "OK": ["Sule", "lagos"], "YB": ["Tunde", "lagos"], "IO": ["Mama Risi", "lagos"], "BL": ["Mama Bole", "ph"], "FS": ["Tamuno", "ph"], "CP": ["Corper Ada", "ph"], "SB": ["Captain Ibiso", "ph"], "MQ": ["Owu", "ph"], "TX": ["Malam Sani", "abuja"], "CS": ["Mrs Ngozi", "abuja"], "HD": ["Hon. Dapo", "abuja"], "ZR": ["Zara", "abuja"], "MG": ["Musa", "abuja"], "MS": ["Garba", "kano"], "AL": ["Alhaji Danladi", "kano"], "NN": ["Aisha", "kano"], "DY": ["Bala", "kano"], "DB": ["Idris", "kano"], "CM": ["Okafor", "enugu"], "MA": ["Ikenna", "enugu"], "OT": ["Mama Nkechi", "enugu"], "LC": ["Dr. Chioma", "enugu"], "NA": ["Chukwudi", "enugu"], "AM": ["Mama Bisi", "ibadan"], "CC": ["Chief Adigun", "ibadan"], "US": ["Jide", "ibadan"], "BC": ["Kunle", "ibadan"], "FB": ["Bayo", "ibadan"], "EF": ["Mma Affiong", "calabar"], "CD": ["Ekaette", "calabar"], "TG": ["Etim", "calabar"], "NV": ["Seaman Okon", "calabar"], "RH": ["Ushie", "calabar"], "BZ": ["Osaro", "benin"], "IT": ["Efosa", "benin"], "PC": ["Chief Osayande", "benin"], "AK": ["Mama Osas", "benin"], "BX": ["Osagie", "benin"], "PT": ["Mama Lami", "jos"], "TM": ["Gyang", "jos"], "PL": ["Captain Dakum", "jos"], "RG": ["Ranger Pam", "jos"], "AC": ["Dung", "jos"], "WC": ["Ochuko", "warri"], "OE": ["Engr. Tega", "warri"], "BS": ["Mama Ejiro", "warri"], "WB": ["Akpos", "warri"], "CN": ["Ebiye", "warri"], "DE": ["DJ Chizzy", "owerri"], "HT": ["Madam Ada", "owerri"], "OF": ["Mama Nkem", "owerri"], "FD": ["Uche", "owerri"], "FU": ["Emeka", "owerri"], "OM": ["Mama Uju", "onitsha"], "IB": ["Obinna", "onitsha"], "NE": ["Okey", "onitsha"], "SC": ["Sister Adaeze", "onitsha"], "AT": ["Ifeanyi", "onitsha"], "KC": ["Cadet Hauwa", "kaduna"], "PO": ["Yusuf", "kaduna"], "TW": ["Mama Lami", "kaduna"], "RP": ["Baba Sule", "kaduna"], "KG": ["Grace", "kaduna"], "AR": ["Mama Funke", "abeokuta"], "KL": ["Alhaja Kudi", "abeokuta"], "EG": ["Egungun Alagba", "abeokuta"], "SX": ["Dele", "abeokuta"], "CT": ["Wale", "abeokuta"], "EI": ["Mma Arit", "uyo"], "RF": ["Nkoyo", "uyo"], "AH": ["Imaobong", "uyo"], "TS": ["Uduak", "uyo"], "PK": ["Etim", "uyo"], "DP": ["Iya Abeke", "ilorin"], "AO": ["Baba Kamal", "ilorin"], "DG": ["Dogari Abdullahi", "ilorin"], "BB": ["Bros Kayode", "ilorin"], "KK": ["Abdul", "ilorin"], "CL": ["Kyari", "maiduguri"], "DF": ["Ya Kaltume", "maiduguri"], "KT": ["Lawan", "maiduguri"], "LH": ["Fanna", "maiduguri"], "MR": ["Modu", "maiduguri"], "KM": ["Malam Bashir", "katsina"], "KD": ["Audu", "katsina"], "EM": ["Hajiya Rakiya", "katsina"], "CV": ["Danjuma", "katsina"], "RB": ["Ibrahim", "katsina"], "TN": ["Umaru", "sokoto"], "ON": ["Hajiya Hadiza", "sokoto"], "NU": ["Nurse Fatima", "sokoto"], "CB": ["Alhaji Mamman", "sokoto"], "CA": ["Malam Abubakar", "sokoto"], "RC": ["Malam Habu", "dutse"], "BW": ["Zainab", "dutse"], "QW": ["Yusha\\'u", "dutse"], "SE": ["Engr. Amina", "dutse"], "MZ": ["Hajiya Bilki", "dutse"], "BR": ["Ndako", "minna"], "BD": ["Fati", "minna"], "DM": ["Engr. Gana", "minna"], "LN": ["Yakubu", "minna"], "SA": ["Mama Ladi", "minna"], "YM": ["Mama Doosuur", "makurdi"], "KH": ["Terfa", "makurdi"], "SD": ["Iorwuese", "makurdi"], "OR": ["Ngodoo", "makurdi"], "SW": ["Aondona", "makurdi"], "PY": ["Iya Bunmi", "ado"], "CF": ["Baba Ojo", "ado"], "LG": ["Tobi", "ado"], "PR": ["Prof. Adeyemi", "ado"], "PW": ["Kehinde", "ado"], "SM": ["Emeka", "aba"], "TA": ["Nneka", "aba"], "OP": ["Mama Ngozi", "aba"], "WG": ["Mr. Okezie", "aba"], "VU": ["Chinedu", "aba"], "RM": ["Okechukwu", "abakaliki"], "SL": ["Mama Uburu", "abakaliki"], "EW": ["Nwite", "abakaliki"], "MC": ["Okoro", "abakaliki"], "EN": ["Chukwuma", "abakaliki"], "SP": ["Tamara", "yenagoa"], "OG": ["Pere", "yenagoa"], "ID": ["Ebiere", "yenagoa"], "MP": ["Ebi", "yenagoa"], "KF": ["Mama Tari", "yenagoa"], "IC": ["Femi", "akure"], "BT": ["Gbenga", "akure"], "OD": ["Baba Ode", "akure"], "DC": ["Ayo", "akure"], "SV": ["Bayo", "akure"], "AU": ["Ayomide", "osogbo"], "PA": ["Jimoh", "osogbo"], "GK": ["Iya Osun", "osogbo"], "AA": ["Kunle", "osogbo"], "IP": ["Baba Fakunle", "osogbo"], "FR": ["Danjuma", "lokoja"], "OV": ["Ozavize", "lokoja"], "SF": ["Engr. Musa", "lokoja"], "CW": ["Mama Ojochide", "lokoja"], "MT": ["Yakubu", "lokoja"], "GM": ["Bala", "lafia"], "SS": ["Ladi", "lafia"], "FW": ["Jummai", "lafia"], "LR": ["Audu", "lafia"], "DO": ["Danladi", "lafia"], "AF": ["Garba", "kebbi"], "RK": ["Usman", "kebbi"], "SR": ["Alhaji Muhammadu", "kebbi"], "UH": ["Lami", "kebbi"], "DA": ["Shago", "kebbi"], "CG": ["Sule", "gusau"], "GP": ["Hadiza", "gusau"], "MK": ["Makeri Sani", "gusau"], "KU": ["Mama Rabi", "gusau"], "RL": ["Alhaji Bello", "gusau"], "TF": ["Hauwa", "yola"], "IS": ["Ishaku", "yola"], "XB": ["Alhaji Bello", "yola"], "KZ": ["Amina", "yola"], "HG": ["Musa", "yola"], "SJ": ["Danjuma", "bauchi"], "WK": ["Yusuf", "bauchi"], "ET": ["Malam Garba", "bauchi"], "AZ": ["Alhaji Sani", "bauchi"], "CH": ["Ladi", "bauchi"], "RS": ["Adamu", "gombe"], "AS": ["Bulus", "gombe"], "TU": ["Mama Lami", "gombe"], "DK": ["Haruna", "gombe"], "MW": ["Hajiya Zainab", "gombe"], "TE": ["Asabe", "jalingo"], "NF": ["Agbu", "jalingo"], "PM": ["Dr. Nguveren", "jalingo"], "WA": ["Jummai", "jalingo"], "JK": ["Adi", "jalingo"], "KS": ["Mama Fatima", "damaturu"], "BU": ["Sule", "damaturu"], "DT": ["Ibrahim", "damaturu"], "GA": ["Maryam", "damaturu"], "DR": ["Kabiru", "damaturu"]};</script>
+<script type="module">
+/* ---------- names ---------- */
+const NG = { AB:['Abia','aba'], AD:['Adamawa','yola'], AK:['Akwa Ibom','uyo'], AN:['Anambra','onitsha'], BA:['Bauchi','bauchi'], BY:['Bayelsa','yenagoa'], BE:['Benue','makurdi'], BO:['Borno','maiduguri'], CR:['Cross River','calabar'], DE:['Delta','warri'], EB:['Ebonyi','abakaliki'], ED:['Edo','benin'], EK:['Ekiti','ado'], EN:['Enugu','enugu'], FC:['FCT Abuja','abuja'], GO:['Gombe','gombe'], IM:['Imo','owerri'], JI:['Jigawa','dutse'], KD:['Kaduna','kaduna'], KN:['Kano','kano'], KT:['Katsina','katsina'], KE:['Kebbi','kebbi'], KO:['Kogi','lokoja'], KW:['Kwara','ilorin'], LA:['Lagos','lagos'], NA:['Nasarawa','lafia'], NI:['Niger','minna'], OG:['Ogun','abeokuta'], ON:['Ondo','akure'], OS:['Osun','osogbo'], OY:['Oyo','ibadan'], PL:['Plateau','jos'], RI:['Rivers','ph'], SO:['Sokoto','sokoto'], TA:['Taraba','jalingo'], YO:['Yobe','damaturu'], ZA:['Zamfara','gusau'] };
+const GAME = { lagos:'Lagos', ph:'Rivers', abuja:'FCT Abuja', kano:'Kano', enugu:'Enugu', ibadan:'Oyo', calabar:'Cross River', benin:'Edo', jos:'Plateau', warri:'Delta', owerri:'Imo', onitsha:'Anambra', kaduna:'Kaduna', abeokuta:'Ogun', uyo:'Akwa Ibom', ilorin:'Kwara', maiduguri:'Borno', katsina:'Katsina', sokoto:'Sokoto', dutse:'Jigawa', minna:'Niger', makurdi:'Benue', ado:'Ekiti', aba:'Abia', abakaliki:'Ebonyi', yenagoa:'Bayelsa', akure:'Ondo', osogbo:'Osun', lokoja:'Kogi', lafia:'Nasarawa', kebbi:'Kebbi', gusau:'Zamfara', yola:'Adamawa', bauchi:'Bauchi', gombe:'Gombe', jalingo:'Taraba', damaturu:'Yobe' };
+const MODE = { states:'States', travel:'Travel', masq:'Masquerade Night', rev:'Reverse Palava', xmas:'Christmas Palava', daily:"Today's route", race:'Ghost race' };
+const LL = { lagos:[3.39,6.45], ph:[7.0,4.82], enugu:[7.5,6.45], abuja:[7.49,9.06], kano:[8.52,12.0], ibadan:[3.9,7.38], calabar:[8.32,4.95], benin:[5.62,6.34], jos:[8.89,9.9], warri:[5.75,5.52], owerri:[7.03,5.48], onitsha:[6.79,6.14], kaduna:[7.44,10.52], abeokuta:[3.35,7.16], uyo:[7.93,5.04], ilorin:[4.55,8.5], maiduguri:[13.16,11.85], katsina:[7.6,12.99], sokoto:[5.24,13.06], dutse:[9.34,11.76], minna:[6.56,9.61], makurdi:[8.54,7.73], ado:[5.22,7.62], aba:[7.37,5.11], abakaliki:[8.11,6.32], yenagoa:[6.26,4.92], akure:[5.19,7.25], osogbo:[4.56,7.77], lokoja:[6.74,7.8], lafia:[8.52,8.49], kebbi:[4.2,12.45], gusau:[6.66,12.17], yola:[12.47,9.21], bauchi:[9.84,10.31], gombe:[11.17,10.29], jalingo:[11.36,8.89], damaturu:[11.96,11.75] };
+const NGO = [[2.7,6.4],[2.7,9.0],[3.1,9.9],[3.6,10.6],[3.6,11.7],[4.1,13.4],[5.5,13.9],[6.9,13.1],[8.1,13.3],[9.6,12.8],[10.7,13.3],[12.2,13.1],[13.6,13.7],[14.2,12.4],[14.6,12.1],[14.5,11.5],[13.8,10.9],[13.2,9.9],[12.9,8.8],[12.2,8.1],[11.8,7.0],[11.1,6.5],[10.5,7.0],[9.8,6.4],[9.4,5.9],[8.8,5.0],[8.4,4.6],[7.5,4.4],[6.9,4.35],[6.1,4.3],[5.6,4.9],[5.0,5.8],[4.4,6.3],[3.4,6.4]];
+const proj = (lo, la) => [(lo - 2.5) * 6, (14.1 - la) * 6];
+let cn; try { cn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { cn = { of: c => c }; }
+const country = c => { const k = String(c || '').toUpperCase(); if (!k || k === 'XX') return 'Unknown'; try { return cn.of(k) || k; } catch (e) { return k; } };
+const region = r => { r = String(r || '').toUpperCase().replace('_', '-'); const [c, s] = r.split('-'); if (c === 'NG' && NG[s]) return NG[s][0]; return s && s !== '?' ? s + ', ' + country(c) : country(c); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const fmt = n => Math.round(n || 0).toLocaleString('en-NG');
+const hrs = s => (s || 0) / 3600 >= 10 ? fmt(s / 3600) : ((s || 0) / 3600).toFixed(1);
+const mins = s => s >= 3600 ? (s / 3600).toFixed(1) + ' h' : Math.max(0, Math.round(s / 60)) + ' min';
+const ago = t => { const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
+const $ = id => document.getElementById(id);
+
+/* ---------- tooltip ---------- */
+const tip = $('tip');
+function showTip(html, x, y) { tip.innerHTML = html; tip.style.display = 'block'; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 12)) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+addEventListener('scroll', hideTip, { passive: true });
+
+/* ---------- charts ---------- */
+function sumMaps(days, key) { const o = {}; for (const d of days) for (const [k, v] of Object.entries(d[key] || {})) o[k] = (o[k] || 0) + v; return o; }
+function bars(el, obj, { label = k => k, value = v => fmt(v), top = 10, unit = '' } = {}) {
+  const box = $(el), rows = Object.entries(obj).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (!rows.length) { box.innerHTML = '<div class="empty">No data yet for this range.</div>'; return; }
+  let list = rows.slice(0, top); if (rows.length > top) list.push(['__other', rows.slice(top).reduce((s, r) => s + r[1], 0)]);
+  const max = Math.max(...list.map(r => r[1])), total = rows.reduce((s, r) => s + r[1], 0);
+  box.innerHTML = list.map(([k, v]) => { const name = k === '__other' ? 'Other (' + (rows.length - top) + ')' : label(k); return `<div class="bar" data-tip="<b>${esc(name)}</b><br>${esc(value(v))}${unit} · ${(v / total * 100).toFixed(1)}%"><span class="n" title="${esc(name)}">${esc(name)}</span><span class="t"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="v">${esc(value(v))}</span></div>`; }).join('');
+  box.querySelectorAll('.bar').forEach(b => { b.onmousemove = e => showTip(b.dataset.tip, e.clientX, e.clientY); b.onmouseleave = hideTip; b.ontouchstart = e => { const t = e.touches[0]; showTip(b.dataset.tip, t.clientX, t.clientY); }; });
+}
+function niceMax(v) { if (v <= 5) return 5; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+function line(el, pts, { fmtY = fmt, unit = '' } = {}) {
+  const box = $(el), W = Math.max(280, box.clientWidth || 600), H = 200, L = 40, R = 12, T = 14, B = 24;
+  if (!pts.length) { box.innerHTML = '<div class="empty">No data yet.</div>'; return; }
+  const max = niceMax(Math.max(1, ...pts.map(p => p.v))), n = pts.length;
+  const x = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)), y = v => T + (H - T - B) * (1 - v / max);
+  let g = '<g class="axis">'; for (let k = 0; k <= 4; k++) { const v = max * k / 4; g += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 3}" text-anchor="end">${fmtY(v)}</text>`; }
+  const every = Math.max(1, Math.ceil(n / (W < 420 ? 4 : 7))); pts.forEach((p, i) => { if (i % every === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(p.lab)}</text>`; }); g += '</g>';
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(' ');
+  const area = path + ` L${x(n - 1).toFixed(1)} ${y(0)} L${x(0).toFixed(1)} ${y(0)} Z`;
+  const last = pts[n - 1];
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="line chart"><path d="${area}" fill="var(--series-1)" fill-opacity=".10"/>${g}<path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(n - 1)}" cy="${y(last.v)}" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/><text x="${Math.min(x(n - 1), W - R - 4)}" y="${y(last.v) - 9}" text-anchor="end" style="fill:var(--text-primary);font-size:11px;font-weight:700">${fmtY(last.v)}${unit}</text><line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--text-muted)" stroke-dasharray="3 3" visibility="hidden"/><circle class="xd" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" class="hit"/></svg>`;
+  const svg = box.querySelector('svg'), xh = svg.querySelector('.xh'), xd = svg.querySelector('.xd');
+  const move = (cx, cy) => { const r = svg.getBoundingClientRect(), sx = (cx - r.left) / r.width * W, i = Math.max(0, Math.min(n - 1, Math.round((sx - L) / ((W - L - R) / Math.max(1, n - 1))))); const p = pts[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible'); xd.setAttribute('cx', x(i)); xd.setAttribute('cy', y(p.v)); xd.setAttribute('visibility', 'visible'); showTip(`<b>${esc(p.full || p.lab)}</b><br>${fmtY(p.v)}${unit}`, cx, cy); };
+  const hit = svg.querySelector('.hit'); hit.onmousemove = e => move(e.clientX, e.clientY); hit.ontouchmove = e => { const t = e.touches[0]; move(t.clientX, t.clientY); }; hit.ontouchstart = hit.ontouchmove;
+  hit.onmouseleave = () => { xh.setAttribute('visibility', 'hidden'); xd.setAttribute('visibility', 'hidden'); hideTip(); };
+}
+function columns(el, vals, labs, fulls) {
+  const box = $(el), W = Math.max(280, box.clientWidth || 600), H = 180, L = 36, R = 6, T = 10, B = 22, n = vals.length, max = niceMax(Math.max(1, ...vals)), bw = (W - L - R) / n;
+  const y = v => T + (H - T - B) * (1 - v / max);
+  let g = '<g class="axis">'; for (let k = 0; k <= 4; k++) { const v = max * k / 4; g += `<line class="gridline" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 5}" y="${y(v) + 3}" text-anchor="end">${fmt(v)}</text>`; }
+  labs.forEach((l, i) => { if (i % (W < 420 ? 6 : 3) === 0) g += `<text x="${L + bw * i + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(l)}</text>`; }); g += '</g>';
+  const rects = vals.map((v, i) => { const h = Math.max(0, y(0) - y(v)), x0 = L + bw * i + 1, w = Math.max(1, bw - 2); return `<path d="M${x0} ${y(0)} V${y(0) - h + (h > 4 ? 4 : 0)} ${h > 4 ? `Q${x0} ${y(0) - h} ${x0 + 4} ${y(0) - h} H${x0 + w - 4} Q${x0 + w} ${y(0) - h} ${x0 + w} ${y(0) - h + 4}` : `H${x0 + w}`} V${y(0)} Z" fill="var(--series-1)"/><rect x="${L + bw * i}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" data-i="${i}"/>`; }).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="column chart">${g}${rects}</svg>`;
+  box.querySelectorAll('rect[data-i]').forEach(r => { const i = +r.dataset.i; const t = `<b>${esc(fulls[i])}</b><br>${fmt(vals[i])} runs`; r.onmousemove = e => showTip(t, e.clientX, e.clientY); r.onmouseleave = hideTip; r.ontouchstart = e => { const q = e.touches[0]; showTip(t, q.clientX, q.clientY); }; });
+}
+function nigeria(el, regionCounts) {
+  const box = $(el), by = {}; for (const [k, v] of Object.entries(regionCounts)) { const [c, s] = k.toUpperCase().replace('_', '-').split('-'); if (c === 'NG' && NG[s]) by[s] = (by[s] || 0) + v; }
+  const max = Math.max(1, ...Object.values(by)), outline = 'M' + NGO.map(p => proj(...p).map(v => v.toFixed(1)).join(' ')).join(' L') + 'Z';
+  const dots = Object.entries(NG).map(([code, [name, id]]) => { const v = by[code] || 0; if (!v) return ''; const [x, y] = proj(...LL[id]), r = 1.2 + 5.2 * Math.sqrt(v / max); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" data-t="<b>${esc(name)}</b><br>${fmt(v)} visits"/>`; }).join('');
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([code]) => { const [x, y] = proj(...LL[NG[code][1]]); return `<text x="${(x + 1.5 + 5.2 * Math.sqrt(by[code] / max)).toFixed(1)}" y="${(y + 1).toFixed(1)}">${esc(NG[code][0])}</text>`; }).join('');
+  box.innerHTML = Object.keys(by).length ? `<svg viewBox="-3 -3 79 66" role="img" aria-label="Map of Nigeria with visits by state"><path class="ng" d="${outline}"/>${dots}${top}</svg>` : '<div class="empty">No visits from Nigeria yet in this range.</div>';
+  box.querySelectorAll('circle').forEach(c => { c.onmousemove = e => showTip(c.dataset.t, e.clientX, e.clientY); c.onmouseleave = hideTip; c.ontouchstart = e => { const t = e.touches[0]; showTip(c.dataset.t, t.clientX, t.clientY); }; });
+}
+
+/* ---------- render everything ---------- */
+let DATA = null, RANGE = 7;
+function render() {
+  if (!DATA) return;
+  const all = DATA.days, days = all.slice(-RANGE), today = all[all.length - 1] || {};
+  const S = k => days.reduce((s, d) => s + (d[k] || 0), 0);
+  const sessions = S('sessions'), active = S('activeSec'), runs = S('runs');
+  const players = RANGE === 1 ? today.players || 0 : Math.max(...days.map(d => d.players || 0), 0);
+  $('kpis').innerHTML = [
+    ['live', 'Playing now', fmt(DATA.live.length), (DATA.live.filter(l => l.inRun).length) + ' in a run'],
+    ['', RANGE === 1 ? 'Players today' : 'Busiest day', fmt(players), RANGE === 1 ? 'different devices' : 'players in one day'],
+    ['', 'New players', fmt(S('newDevices')), RANGE === 1 ? 'first visit today' : 'first visit in range'],
+    ['', 'Visits', fmt(sessions), 'game opened'],
+    ['', 'Runs finished', fmt(runs), (sessions ? (runs / sessions).toFixed(1) : '0') + ' per visit'],
+    ['', 'Hours played', hrs(active), 'with the game on screen'],
+    ['', 'Average visit', mins(sessions ? active / sessions : 0), 'time on screen'],
+    ['', 'All-time players', fmt(DATA.allTimePlayers), 'devices ever seen']
+  ].map(([c, l, v, s]) => `<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const lab = d => { const s = String(d.day); return new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8))); };
+  const short = d => lab(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), long = d => lab(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const span = RANGE === 1 ? all.slice(-7) : days;
+  line('cPlayers', span.map(d => ({ v: d.players || 0, lab: short(d), full: long(d) })), { unit: ' players' });
+  line('cHours', span.map(d => ({ v: (d.activeSec || 0) / 3600, lab: short(d), full: long(d) })), { fmtY: v => v >= 10 ? fmt(v) : v.toFixed(1), unit: ' h' });
+  const reg = sumMaps(days, 'region');
+  nigeria('cMap', reg);
+  bars('bRegions', Object.fromEntries(Object.entries(reg).filter(([k]) => k.toUpperCase().startsWith('NG'))), { label: region, top: 12 });
+  bars('bCountries', sumMaps(days, 'country'), { label: country });
+  bars('bCities', sumMaps(days, 'city'), { label: k => { const i = k.indexOf('_'), cty = k.slice(i + 1).replace(/_/g, ' ').replace(/\b\w/g, m => m.toUpperCase()); return (cty || '?') + ', ' + region(k.slice(0, i)); }, top: 12 });
+  bars('bModes', sumMaps(days, 'mode'), { label: k => MODE[k] || k });
+  bars('bModeTime', sumMaps(days, 'modeSec'), { label: k => MODE[k] || k, value: v => hrs(v), unit: ' h' });
+  bars('bPlayed', sumMaps(days, 'played'), { label: k => GAME[k] || k, top: 12 });
+  bars('bRunners', sumMaps(days, 'runner'), { label: k => { const r = (window.PXN_RUNNERS || {})[k.toUpperCase()]; return r ? r[0] + ' · ' + (GAME[r[1]] || r[1]) : k.toUpperCase(); }, top: 12 });
+  bars('bWhy', sumMaps(days, 'why'), { label: k => ({ caught: 'Caught', quit: 'Quit to menu', win: 'Reached the goal', timeup: 'Lite time up', end: 'Ended' }[k] || k.replace(/_/g, ' ')) });
+  const hr = sumMaps(days, 'hour'); const H = Array.from({ length: 24 }, (_, i) => hr[String(i).padStart(2, '0')] || 0);
+  columns('cHour', H, H.map((_, i) => String(i).padStart(2, '0')), H.map((_, i) => String(i).padStart(2, '0') + ':00–' + String(i).padStart(2, '0') + ':59'));
+  bars('bPf', sumMaps(days, 'pf'), { label: k => ({ android: 'Android', ios: 'iPhone / iPad', desktop: 'Computer', mobile: 'Other phone' }[k] || k) });
+  bars('bBr', sumMaps(days, 'br'), { label: k => k.charAt(0).toUpperCase() + k.slice(1) });
+  bars('bRef', sumMaps(days, 'ref'), { label: k => k === 'direct' ? 'Direct / app' : k.replace(/_/g, '.') });
+  const where = s => (s.c === 'NG' ? [s.city, region(s.r)] : [s.city, country(s.c)]).filter(Boolean).join(', ') || 'Unknown';
+  $('tLive').innerHTML = DATA.live.length ? '<thead><tr><th>Where</th><th>Doing</th><th>Game state</th><th>Seen</th></tr></thead><tbody>' + DATA.live.map(l => `<tr><td>${esc(where(l))}</td><td>${l.inRun ? '<span class="pill run">In a run</span>' : '<span class="pill">Menus</span>'} ${esc(MODE[l.m] || '')}</td><td>${esc(GAME[l.st] || '')}</td><td>${ago(l.ts)}</td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="empty">Nobody is playing right now.</td></tr></tbody>';
+  $('tRecent').innerHTML = DATA.recent.length ? '<thead><tr><th>Last seen</th><th>Where</th><th>Device</th><th class="num">On screen</th><th class="num">Runs</th><th>Played</th><th>Came from</th></tr></thead><tbody>' + DATA.recent.map(s => `<tr><td>${ago(s.last)}</td><td>${esc(where(s))}</td><td>${esc(({ android: 'Android', ios: 'iPhone', desktop: 'Computer' }[s.pf] || s.pf || ''))}${s.uid ? ' <span class="pill">signed in</span>' : ''}</td><td class="num">${mins(s.activeSec || 0)}</td><td class="num">${fmt(s.runs || 0)}</td><td>${(s.modes || []).map(m => `<span class="pill">${esc(MODE[m] || m)}</span>`).join('')}${(s.played || []).slice(0, 4).map(p => `<span class="pill">${esc(GAME[p] || p)}</span>`).join('')}</td><td>${esc(s.ref === 'direct' ? 'Direct' : (s.ref || '').replace(/_/g, '.'))}</td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="empty">No visits recorded yet.</td></tr></tbody>';
+  $('upd').textContent = 'Updated ' + new Date(DATA.now).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { RANGE = +b.dataset.d; document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+let rT = 0; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(render, 200); });
+$('themeBtn').onclick = () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('pxn_admin_theme', r.dataset.theme); } catch (e) {} };
+try { const t = localStorage.getItem('pxn_admin_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+/* ---------- demo data (only with ?demo) ---------- */
+function demo() {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const now = Date.now(), days = [], codes = Object.keys(NG), w = { LA: 30, FC: 12, RI: 10, OY: 8, KN: 7, EN: 5, ED: 4, KD: 4, OG: 4, DE: 3, AN: 3, IM: 2, PL: 2, KW: 2, AK: 2, CR: 2 };
+  const pick = o => { let t = 0; for (const k in o) t += o[k]; let r = rnd() * t; for (const k in o) if ((r -= o[k]) <= 0) return k; return Object.keys(o)[0]; };
+  for (let i = 89; i >= 0; i--) {
+    const d = new Date(now + 3600e3 - i * 864e5), key = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+    const base = Math.round((40 + (89 - i) * 4.2) * (0.85 + rnd() * .3) * ([0, 6].includes(d.getUTCDay()) ? 1.25 : 1));
+    const o = { day: key, players: base, sessions: Math.round(base * 1.6), newDevices: Math.round(base * .35), activeSec: Math.round(base * 1.6 * (380 + rnd() * 160)), runs: Math.round(base * 4.4), region: {}, country: { NG: 0, GH: Math.round(base * .04), GB: Math.round(base * .03), US: Math.round(base * .03) }, city: {}, mode: {}, modeSec: {}, played: {}, runner: {}, why: {}, hour: {}, pf: {}, br: {}, ref: {} };
+    for (let k = 0; k < o.sessions; k++) { const r = rnd() < .9 ? pick(w) : codes[Math.floor(rnd() * codes.length)]; o.region['NG-' + r] = (o.region['NG-' + r] || 0) + 1; o.country.NG++; }
+    o.city = { 'ng-la_ikeja': Math.round(o.region['NG-LA'] * .3 || 0), 'ng-la_lagos': Math.round(o.region['NG-LA'] * .4 || 0), 'ng-fc_abuja': o.region['NG-FC'] || 0, 'ng-ri_port_harcourt': o.region['NG-RI'] || 0, 'ng-oy_ibadan': o.region['NG-OY'] || 0, 'ng-kn_kano': o.region['NG-KN'] || 0, 'ng-en_enugu': o.region['NG-EN'] || 0 };
+    const M = { states: .46, travel: .22, masq: .14, rev: .1, daily: .08 }; for (const m in M) { o.mode[m] = Math.round(o.runs * M[m]); o.modeSec[m] = o.mode[m] * (60 + rnd() * 40); }
+    const P = { lagos: 26, kano: 9, ph: 9, abuja: 8, ibadan: 6, enugu: 5, calabar: 4, benin: 4, jos: 3, aba: 3, yola: 2, osogbo: 2, warri: 2, kaduna: 2 }; for (let k = 0; k < o.runs; k++) { const s = pick(P); o.played[s] = (o.played[s] || 0) + 1; }
+    const R = { NW: 18, SM: 9, MS: 7, AM: 6, TX: 5, BL: 5, CL: 4, RS: 3, KS: 3, BZ: 3, TF: 2, EF: 2, AR: 2 }; for (let k = 0; k < o.runs; k++) { const s = pick(R); o.runner[s] = (o.runner[s] || 0) + 1; }
+    o.why = { caught: Math.round(o.runs * .78), quit: Math.round(o.runs * .14), win: Math.round(o.runs * .08) };
+    for (let h = 0; h < 24; h++) o.hour[String(h).padStart(2, '0')] = Math.round(o.runs / 24 * (h < 6 ? .25 : h < 12 ? .8 : h < 17 ? 1 : h < 23 ? 1.9 : .8) * (0.8 + rnd() * .4));
+    o.pf = { android: Math.round(o.sessions * .72), ios: Math.round(o.sessions * .14), desktop: Math.round(o.sessions * .14) };
+    o.br = { chrome: Math.round(o.sessions * .62), safari: Math.round(o.sessions * .14), opera: Math.round(o.sessions * .12), samsung: Math.round(o.sessions * .08), firefox: Math.round(o.sessions * .04) };
+    o.ref = { instagram: Math.round(o.sessions * .31), direct: Math.round(o.sessions * .27), whatsapp: Math.round(o.sessions * .19), x: Math.round(o.sessions * .12), tiktok: Math.round(o.sessions * .07), linkedin: Math.round(o.sessions * .04) };
+    days.push(o);
+  }
+  const places = [['NG', 'NG-LA', 'Ikeja'], ['NG', 'NG-FC', 'Abuja'], ['NG', 'NG-RI', 'Port Harcourt'], ['NG', 'NG-KN', 'Kano'], ['NG', 'NG-OY', 'Ibadan'], ['NG', 'NG-EN', 'Enugu'], ['GH', 'GH-AA', 'Accra'], ['NG', 'NG-LA', 'Lekki']];
+  const live = Array.from({ length: 23 }, (_, i) => { const p = places[i % places.length]; return { sid: 'd' + i, c: p[0], r: p[1], city: p[2], inRun: i % 3 !== 0, st: ['lagos', 'kano', 'ph', 'abuja', 'enugu'][i % 5], m: ['states', 'travel', 'masq', 'rev'][i % 4], ts: now - i * 7000 }; });
+  const recent = Array.from({ length: 40 }, (_, i) => { const p = places[i % places.length]; return { sid: 'r' + i, c: p[0], r: p[1], city: p[2], pf: ['android', 'android', 'ios', 'desktop'][i % 4], uid: i % 3 ? '' : 'x', last: now - i * 160000, activeSec: 120 + (i * 97) % 1500, runs: 1 + (i * 7) % 11, modes: [['states'], ['travel', 'states'], ['masq'], ['rev', 'states']][i % 4], played: [['lagos'], ['kano', 'lagos'], ['ph'], ['abuja', 'jos']][i % 4], ref: ['instagram', 'whatsapp', 'direct', 'x'][i % 4] }; });
+  return { ok: true, now, days, live, recent, allTimePlayers: 18450 };
+}
+
+/* ---------- sign-in and loading ---------- */
+const cfg = window.PXN_FIREBASE, isDemo = /[?&]demo\b/.test(location.search) || !cfg || !cfg.apiKey;
+let auth = null, A = null;
+async function load() {
+  if (isDemo) { DATA = demo(); $('demoBanner').hidden = false; $('app').hidden = false; $('gate').hidden = true; render(); return; }
+  const u = auth.currentUser; if (!u) return;
+  $('upd').textContent = 'Loading…';
+  try {
+    const tok = await u.getIdToken(), r = await fetch('/api/admin-stats?days=90', { headers: { Authorization: 'Bearer ' + tok } }), j = await r.json();
+    if (!j.ok) { $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = j.error || 'Could not load the stats'; return; }
+    DATA = j; $('app').hidden = false; $('gate').hidden = true; render();
+  } catch (e) { $('upd').textContent = 'Could not load. Check your connection.'; }
+}
+$('refresh').onclick = load;
+if (isDemo) load();
+else {
+  const v = '10.12.2', base = 'https://www.gstatic.com/firebasejs/' + v + '/';
+  const [Ap, Au] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js')]);
+  A = Au; auth = Au.getAuth(Ap.initializeApp(cfg));
+  Au.onAuthStateChanged(auth, u => {
+    $('who').textContent = u ? u.email : ''; $('outBtn').hidden = !u;
+    if (u) load(); else { $('gate').hidden = false; $('app').hidden = true; }
+  });
+  $('inBtn').onclick = () => { $('gateErr').textContent = ''; const p = new Au.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); Au.signInWithPopup(auth, p).catch(e => { if (/popup-blocked/.test(e.code || '')) Au.signInWithRedirect(auth, p); else $('gateErr').textContent = e.message; }); };
+  $('outBtn').onclick = () => Au.signOut(auth);
+  setInterval(() => { if (auth.currentUser && document.visibilityState === 'visible') load(); }, 60000);
+}
+</script>
+</body>
+</html>
